@@ -60,6 +60,8 @@ services:
       - db
     environment:
       - EXTERNAL_URL=http://localhost:7080
+      # temporary files of SQLite, they can be several GB for large GeoPackages, too much for /tmp
+      - SQLITE_TMPDIR=/data/tmp
       # Enable the following variable, if the cologne_lod2 data is available in a separate PostgreSQL instance;
       # in this case comment out "#/services/db" and "#/services/ldproxy/depends_on";
       # on Linux use localhost, on macOS use host.docker.internal
