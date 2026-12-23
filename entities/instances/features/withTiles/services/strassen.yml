@@ -71,9 +71,6 @@ collections:
     id: abschnitteaeste
     label: abschnitteaeste
     enabled: true
-    extent:
-      spatialComputed: true
-      temporalComputed: true
     additionalLinks:
     - rel: enclosure
       type: application/x-shape
@@ -113,9 +110,6 @@ collections:
     id: netzknoten
     label: netzknoten
     enabled: true
-    extent:
-      spatialComputed: true
-      temporalComputed: true
     additionalLinks:
     - rel: enclosure
       type: application/x-shape
@@ -152,9 +146,6 @@ collections:
     id: nullpunkte
     label: nullpunkte
     enabled: true
-    extent:
-      spatialComputed: true
-      temporalComputed: true
     additionalLinks:
     - rel: enclosure
       type: application/x-shape
@@ -195,9 +186,6 @@ collections:
     id: unfaelle
     label: unfaelle
     enabled: true
-    extent:
-      spatialComputed: true
-      temporalComputed: true
     additionalLinks:
     - rel: enclosure
       type: application/x-shape
@@ -248,9 +236,6 @@ collections:
     id: unfaelle2
     label: unfaelle2
     enabled: true
-    extent:
-      spatialComputed: true
-      temporalComputed: true
     additionalLinks:
     - rel: enclosure
       type: application/x-shape

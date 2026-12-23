@@ -346,8 +346,6 @@ collections:
     id: o2s_a
     label: Other (Surfaces)
     enabled: true
-    extent:
-      temporalComputed: false
     api:
     - buildingBlock: QUERYABLES
       included:
@@ -361,8 +359,6 @@ collections:
     id: o2s_l
     label: Other (Curves)
     enabled: true
-    extent:
-      temporalComputed: false
     api:
     - buildingBlock: QUERYABLES
       included:
@@ -376,8 +372,6 @@ collections:
     id: o2s_p
     label: Other (Points)
     enabled: true
-    extent:
-      temporalComputed: false
     api:
     - buildingBlock: QUERYABLES
       included:

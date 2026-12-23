@@ -54,9 +54,6 @@ collections:
     id: boundary
     label: boundary
     enabled: true
-    extent:
-      spatialComputed: true
-      temporalComputed: true
     api:
     - buildingBlock: QUERYABLES
       included:
