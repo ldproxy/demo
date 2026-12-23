@@ -32,6 +32,8 @@ To start ldproxy:
 * Monitor the progress with `docker logs -f db_demo`. 
 * When the "database system is ready to accept connections", start ldproxy using `docker compose up ldproxy -d`. The list of APIs should now include "3D Buildings in Cologne (LoD2)".
 
+ldproxy connects as the role `ldproxy`, which can only read the data. The database container creates the role when it starts. If you use a separate PostgreSQL instance, load the dump and run `db/ldproxy-role.sql` as a superuser (see `db/restore.sh`). To use a different password, set it with `psql -v ldproxy_password=...` and in the environment variable `DB_PASSWORD` of ldproxy.
+
 To generate the PostgreSQL database dump with the 3D building data yourself, follow these steps:
 
 ```sh

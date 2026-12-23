@@ -22,6 +22,7 @@ To enable the API, follow these steps:
 
 * Go to https://osdatahub.os.uk/downloads/open/OpenZoomstack.
 * Select "GeoPackage" as the data format and click the download link. Store the downloaded file at the path `resources/features/OS_Open_Zoomstack.gpkg`.
+* Run `sqlite3 resources/features/OS_Open_Zoomstack.gpkg "PRAGMA journal_mode=DELETE"` once. The file is delivered in WAL mode, which does not work in the directory that is mounted read-only in the ldproxy container.
 * Select "Vector Tiles (MBTiles)" as the data format and click the download link. Store the downloaded file at the path `resources/tiles/zoomstack/OS_Open_Zoomstack.mbtiles`.
 * Set `enable.zoomstack` in `cfg.yml` to `true`.
 
