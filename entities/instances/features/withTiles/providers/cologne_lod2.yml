@@ -11,8 +11,9 @@ nativeTimeZone: Europe/Berlin
 connectionInfo:
   database: cologne_lod2
   host: "${DB_HOST:-db}"
-  user: postgres
-  password: cG9zdGdyZXM=
+  # a role that can only read the tables, see db/ldproxy-role.sql
+  user: "${db.user:-ldproxy}"
+  password: "${db.password>base64:-bGRwcm94eQ==}"
   schemas:
   - citydb
   pool:

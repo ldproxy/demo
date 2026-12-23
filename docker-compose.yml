@@ -4,12 +4,21 @@ services:
     # image postgis/postgis:18-3.6 can be used as well
     image: imresamu/postgis:18-3.6-alpine
     container_name: db_demo
+    # only what the entrypoint needs to prepare the data directory and to switch to the user postgres
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    security_opt:
+      - no-new-privileges:true
     command: postgres -c 'max_connections=250'
     environment:
+      # required by the image, only valid during the initialization, see db/postgres-no-password.sql
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: cologne_lod2
     volumes:
-      - ./db/cologne_lod2.sql.gz:/docker-entrypoint-initdb.d/cologne_lod2.sql.gz
+      - ./db/cologne_lod2.sql.gz:/docker-entrypoint-initdb.d/cologne_lod2.sql.gz:ro
+      # after the dump, the scripts run in alphabetical order
+      - ./db/ldproxy-role.sql:/docker-entrypoint-initdb.d/ldproxy-role.sql:ro
+      - ./db/postgres-no-password.sql:/docker-entrypoint-initdb.d/postgres-no-password.sql:ro
     tmpfs:
       - /var/lib/postgresql
 
@@ -18,17 +27,35 @@ services:
     container_name: xtratiler_demo
     volumes:
       - .:/store
+    # if ldproxy does not run in the container below, replace the host "ldproxy";
     # on Linux use localhost, on macOS use host.docker.internal
-    command: agent -q http://host.docker.internal:7081 -c 8 -r 2
+    command: agent -q http://ldproxy:7081 -c 8 -r 2
 
   ldproxy:
     image: iide/ldproxy:next
     container_name: ldproxy_demo
+    # read-only file system except for the volumes; the only capability is to write to the caches
+    # in resources, independent of the owner of the files
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [DAC_OVERRIDE]
+    security_opt:
+      - no-new-privileges:true
+    # native libraries are extracted to /tmp, which therefore needs "exec"
+    tmpfs:
+      - /tmp:exec,mode=1777,size=64m
     ports:
       - "7080:7080"
-      - "7081:7081"
+      # the admin port only on this host
+      - "127.0.0.1:7081:7081"
     volumes:
-      - .:/ldproxy/data
+      # only what ldproxy needs; only the caches in resources and tmp are writable
+      - ./cfg.yml:/data/cfg.yml:ro
+      - ./entities:/data/entities:ro
+      - ./values:/data/values:ro
+      - ./resources:/data/resources
+      - ./resources/features:/data/resources/features:ro
+      - ./tmp:/data/tmp
     depends_on:
       - db
     environment:
