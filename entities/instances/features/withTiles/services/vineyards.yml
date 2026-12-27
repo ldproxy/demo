@@ -96,7 +96,6 @@ collections:
       - cluster
       - village
       - registerId
-      - area_ha
     - buildingBlock: TEXT_SEARCH
       properties:
       - name
