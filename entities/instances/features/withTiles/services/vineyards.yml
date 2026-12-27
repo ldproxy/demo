@@ -9,7 +9,7 @@ description: |
   <br><br>
   The dataset shared by this API is the vineyard register (Weinbergsrolle) of Rhineland-Palatinate, available under an open-data license. It is managed by the Chamber of Agriculture of Rhineland-Palatinate (Landwirtschaftskammer RLP). 
   <br>
-  <small>© Landwirtschaftskammer RLP (2020), dl-de/by-2-0, <a href='http://weinlagen.lwk-rlp.de/' target='_blank'>weinlagen.lwk-rlp.de</a>; <a href='http://weinlagen.lwk-rlp.de/portal/nutzungsbedingungen/gewaehrleistung-haftung.html' target=''_blank''>Regelungen zu Gewährleistung und Haftung</a></small>
+  <small>© Landwirtschaftskammer RLP (2026), dl-de/by-2-0, <a href='https://weinlagen.lwk-rlp.de/' target='_blank'>weinlagen.lwk-rlp.de</a>; <a href='https://geodaten.lwk-rlp.de/wordpress/?page_id=866' target='_blank'>Regelungen zu Gewährleistung und Haftung</a></small>
   <br><br>
   This API is a demo for APIs that can be deployed using <a href='https://github.com/interactive-instruments/ldproxy' target='_blank'>ldproxy</a> based on the <a href='https://ogcapi.ogc.org/' target='_blank'>OGC API standards</a> developed by the <a href='https://www.ogc.org/' target='_blank'>Open Geospatial Consortium</a>. A description how to set this API is available <a href='https://github.com/interactive-instruments/ldproxy/tree/master/demo/vineyards' target='_blank'>here</a>.
 metadata:
@@ -17,7 +17,7 @@ metadata:
   creatorUrl: https://www.lwk-rlp.de/
   licenseName: Datenlizenz Deutschland - Namensnennung - Version 2.0
   licenseUrl: https://www.govdata.de/dl-de/by-2-0
-  attribution: '&copy; Landwirtschaftskammer RLP (2023), dl-de/by-2-0, <a href="http://weinlagen.lwk-rlp.de/" class="link0" target="_blank">weinlagen.lwk-rlp.de</a>, <a href="http://weinlagen.lwk-rlp.de/portal/nutzungsbedingungen/gewaehrleistung-haftung.html" class="link0" target="_blank">Regelungen zu Gewährleistung und Haftung</a>'
+  attribution: '&copy; Landwirtschaftskammer RLP (2026), dl-de/by-2-0, <a href="https://weinlagen.lwk-rlp.de/" class="link0" target="_blank">weinlagen.lwk-rlp.de</a>, <a href="https://geodaten.lwk-rlp.de/wordpress/?page_id=866" class="link0" target="_blank">Regelungen zu Gewährleistung und Haftung</a>'
 apiValidation: NONE
 api:
 - buildingBlock: COLLECTIONS
@@ -25,22 +25,22 @@ api:
   - rel: related
     type: text/html 
     title: 'Weinlagen-Online website (Provider: Landwirtschaftskammer Rheinland-Pfalz)'
-    href: 'http://weinlagen.lwk-rlp.de/portal/weinlagen.html'
+    href: 'https://geodaten.lwk-rlp.de/mapbender/application/gg_weinbau'
     hreflang: de
   - rel: related
     type: application/xml 
     title: 'OGC Web Map Service with the data (Provider: Landwirtschaftskammer Rheinland-Pfalz)'
-    href: 'http://weinlagen.lwk-rlp.de/cgi-bin/mapserv?map=/data/_map/weinlagen/einzellagen_rlp.map&service=WMS&request=GetCapabilities'
+    href: 'https://geodaten.lwk-rlp.de/cgi-bin/qgis_mapserv.fcgi?MAP=/home/qgis/projects/gg_weinbau_lokal.qgs&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities'
     hreflang: de
   - rel: related
     type: application/xml 
     title: 'OGC Web Feature Service with the data (Provider: Landwirtschaftskammer Rheinland-Pfalz)'
-    href: 'http://weinlagen.lwk-rlp.de/geoserver/lwk/ows?service=WFS&request=getcapabilities'
+    href: 'https://geodaten.lwk-rlp.de/cgi-bin/qgis_mapserv.fcgi?MAP=/home/qgis/projects/gg_wfslvermgeo_lokal.qgs&SERVICE=WFS&VERSION=1.1.0&REQUEST=GetCapabilities'
     hreflang: de
   - rel: enclosure
-    type: application/x-shape
-    title: 'Download the data as a shapefile (Provider: Landwirtschaftskammer Rheinland-Pfalz)'
-    href: 'http://weinlagen.lwk-rlp.de/geoserver/lwk/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=lwk:Weinlagen&outputFormat=shape-zip'
+    type: application/geo+json
+    title: 'Download the data as GeoJSON (Provider: Landwirtschaftskammer Rheinland-Pfalz)'
+    href: 'https://geodaten.lwk-rlp.de/cgi-bin/qgis_mapserv.fcgi?MAP=/home/qgis/projects/gg_wfslvermgeo_lokal.qgs&SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=weinlagen_recht&OUTPUTFORMAT=geojson'
     hreflang: de
 - buildingBlock: FLATGEOBUF
   enabled: true
